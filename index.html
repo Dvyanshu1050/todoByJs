@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Todo ✨</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main {
+      width: 420px;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    #fixer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 118, 136, 0.6);
+    }
+
+    ol {
+      margin-top: 20px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .li {
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      padding: 15px;
+      border-radius: 15px;
+      color: white;
+      animation: pop 0.5s ease forwards;
+      position: relative;
+    }
+
+    .li h1 {
+      font-size: 18px;
+    }
+
+    .li p {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    .li button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: crimson;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .fade-out {
+      animation: fade 0.4s forwards;
+    }
+
+    @keyframes fade {
+      to {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main">
+    <h2>✨ Magic Todo ✨</h2>
+
+    <div id="fixer">
+      <input id="input" type="text" placeholder="Todo title..." />
+      <input id="description" type="text" placeholder="Todo description..." />
+      <button onclick="handleTodo()">Add Magic ✨</button>
+    </div>
+
+    <ol></ol>
+  </div>
+
+  <script>
+    const input = document.getElementById("input");
+    const description = document.getElementById("description");
+    const ol = document.querySelector("ol");
+
+    const handleTodo = () => {
+      if (!input.value.trim()) return;
+
+      const li = document.createElement("li");
+      li.classList.add("li");
+
+      const h1 = document.createElement("h1");
+      const p = document.createElement("p");
+      const btn = document.createElement("button");
+
+      h1.innerText = input.value;
+      p.innerText = description.value;
+      btn.innerText = "❌";
+
+      btn.addEventListener("click", () => {
+        li.classList.add("fade-out");
+        setTimeout(() => li.remove(), 400);
+      });
+
+      li.append(h1, p, btn);
+      ol.appendChild(li);
+
+      input.value = "";
+      description.value = "";
+    };
+  </script>
+</body>
+</html>
